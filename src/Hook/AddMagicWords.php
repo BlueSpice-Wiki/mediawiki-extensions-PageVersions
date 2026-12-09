@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\PageVersions\Hook;
 
 use MediaWiki\Extension\PageVersions\PageVersionStore;
+use MediaWiki\Extension\PageVersions\Util\VersionFormatter;
 use MediaWiki\Hook\GetMagicVariableIDsHook;
 use MediaWiki\Hook\ParserFirstCallInitHook;
 use MediaWiki\Hook\ParserGetVariableValueSwitchHook;
@@ -14,10 +15,12 @@ class AddMagicWords implements ParserFirstCallInitHook, ParserGetVariableValueSw
 	/**
 	 * @param PageVersionStore $versionStore
 	 * @param TitleFactory $titleFactory
+	 * @param VersionFormatter $versionFormatter
 	 */
 	public function __construct(
 		private readonly PageVersionStore $versionStore,
-		private readonly TitleFactory $titleFactory
+		private readonly TitleFactory $titleFactory,
+		private readonly VersionFormatter $versionFormatter
 	) {
 	}
 
@@ -49,7 +52,7 @@ class AddMagicWords implements ParserFirstCallInitHook, ParserGetVariableValueSw
 		if ( !$page ) {
 			return '';
 		}
-		return $this->versionStore->getCurrentPageVersion( $page->getId() ) ?? '';
+		return $this->versionFormatter->format( $this->versionStore->getCurrentPageVersion( $page->getId() ) ?? '' );
 	}
 
 	/**
@@ -69,6 +72,6 @@ class AddMagicWords implements ParserFirstCallInitHook, ParserGetVariableValueSw
 			$ret = '';
 			return;
 		}
-		$ret = $this->versionStore->getCurrentPageVersion( $page->getId() ) ?? '';
+		$ret = $this->versionFormatter->format( $this->versionStore->getCurrentPageVersion( $page->getId() ) ?? '' );
 	}
 }

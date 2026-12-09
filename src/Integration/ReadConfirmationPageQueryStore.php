@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\PageVersions\Integration;
 
 use MediaWiki\Extension\PageVersions\PageVersionStore;
+use MediaWiki\Extension\PageVersions\Util\VersionFormatter;
 use MediaWiki\Linker\LinkRenderer;
 use MWStake\MediaWiki\Component\CommonWebAPIs\Hook\MWStakeCommonWebAPIsQueryStoreResultHook;
 
@@ -11,10 +12,12 @@ class ReadConfirmationPageQueryStore implements MWStakeCommonWebAPIsQueryStoreRe
 	/**
 	 * @param PageVersionStore $pageVersionStore
 	 * @param LinkRenderer $linkRenderer
+	 * @param VersionFormatter $versionFormatter
 	 */
 	public function __construct(
 		private readonly PageVersionStore $pageVersionStore,
-		private readonly LinkRenderer $linkRenderer
+		private readonly LinkRenderer $linkRenderer,
+		private readonly VersionFormatter $versionFormatter
 	) {
 	}
 
@@ -31,10 +34,11 @@ class ReadConfirmationPageQueryStore implements MWStakeCommonWebAPIsQueryStoreRe
 			if ( !$version ) {
 				continue;
 			} else {
+				$displayVersion = $this->versionFormatter->format( $version->getVersion() );
 				$link = $this->linkRenderer->makeKnownLink(
 					$version->getRevision()->getPage(),
-					"{$version->getVersion()} - {$record->get( 'revision_text' )}",
-					[], [ 'version' => $version->getVersion() ]
+					"$displayVersion - {$record->get( 'revision_text' )}",
+					[], [ 'version' => $displayVersion ]
 				);
 				$record->set( 'revision_link', $link );
 			}

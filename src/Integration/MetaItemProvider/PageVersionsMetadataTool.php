@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\PageVersions\Integration\MetaItemProvider;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Extension\PageVersions\PageVersion;
 use MediaWiki\Extension\PageVersions\PageVersionStore;
+use MediaWiki\Extension\PageVersions\Util\VersionFormatter;
 use MediaWiki\Html\Html;
 use MediaWiki\Message\Message;
 use MediaWiki\Title\Title;
@@ -19,7 +20,8 @@ class PageVersionsMetadataTool extends Literal {
 	private ?Title $title = null;
 
 	public function __construct(
-		private readonly PageVersionStore $store
+		private readonly PageVersionStore $store,
+		private readonly VersionFormatter $versionFormatter
 	) {
 		parent::__construct( 'page-versions-tool', '' );
 	}
@@ -57,9 +59,10 @@ class PageVersionsMetadataTool extends Literal {
 			return '';
 		}
 
+		$currentVersion = $this->versionFormatter->format( $this->version->getVersion() );
 		$label = Message::newFromKey(
 			'pageversions-version-badge-label',
-			$this->version->getVersion()
+			$currentVersion
 		)->text();
 
 		$menuItems = '';
@@ -67,7 +70,7 @@ class PageVersionsMetadataTool extends Literal {
 		$index = 0;
 		foreach ( $versions as $version => $url ) {
 			$itemClasses = 'dropdown-item';
-			if ( $version === $this->version->getVersion() ) {
+			if ( (string)$version === $currentVersion ) {
 				$itemClasses .= ' active';
 			}
 			$liClasses = ++$index > self::INITIAL_VISIBLE ? 'page-versions-extra-item' : '';
@@ -80,7 +83,7 @@ class PageVersionsMetadataTool extends Literal {
 						'class' => $itemClasses,
 						'href' => $url
 					],
-					$version
+					(string)$version
 				)
 			);
 		}
@@ -128,7 +131,8 @@ class PageVersionsMetadataTool extends Literal {
 		$versionList = [];
 		$versions = $this->store->getPageVersions( $this->title->getArticleID() );
 		foreach ( $versions as $version ) {
-			$versionList[$version->getVersion()] = $this->title->getLocalURL( [ 'version' => $version->getVersion() ] );
+			$displayVersion = $this->versionFormatter->format( $version->getVersion() );
+			$versionList[$displayVersion] = $this->title->getLocalURL( [ 'version' => $displayVersion ] );
 		}
 		natsort( $versionList );
 		$versionList = array_reverse( $versionList, true );

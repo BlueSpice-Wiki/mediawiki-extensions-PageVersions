@@ -1,3 +1,5 @@
+const levels = require( './config.json' ).levels;
+
 ext.pageVersions.ui.workflows.NewPageVersionActivityInspector = function ( element, dialog ) {
 	ext.pageVersions.ui.workflows.NewPageVersionActivityInspector.parent
 		.call( this, element, dialog );
@@ -41,7 +43,7 @@ ext.pageVersions.ui.workflows.NewPageVersionActivityInspector.prototype.getItems
 					data: ext.pageVersions.VERSION_MAJOR,
 					label: mw.msg( 'pageversions-workflow-version-type-label-major' )
 				}
-			]
+			].filter( ( option ) => levels.includes( option.data ) )
 		},
 		{
 			type: 'text',
