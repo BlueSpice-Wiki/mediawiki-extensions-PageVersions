@@ -8,6 +8,7 @@ use MediaWiki\Extension\PageVersions\PageVersionManager;
 use MediaWiki\Extension\PageVersions\PageVersionStore;
 use MediaWiki\Extension\PageVersions\Util\PageVersionLogger;
 use MediaWiki\Extension\PageVersions\Util\VersionBumper;
+use MediaWiki\Extension\PageVersions\Util\VersionFormatter;
 use MediaWiki\Message\Message;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Revision\RevisionLookup;
@@ -24,13 +25,15 @@ class PageCheckoutPlugin implements IPageCheckoutPlugin {
 	 * @param PageVersionManager $versionManager
 	 * @param PageVersionLogger $logger
 	 * @param VersionBumper $versionBumper
+	 * @param VersionFormatter $versionFormatter
 	 */
 	public function __construct(
 		private PageVersionStore $store,
 		private RevisionLookup $revisionLookup,
 		private PageVersionManager $versionManager,
 		private PageVersionLogger $logger,
-		private VersionBumper $versionBumper
+		private VersionBumper $versionBumper,
+		private VersionFormatter $versionFormatter
 	) {
 	}
 
@@ -56,7 +59,9 @@ class PageCheckoutPlugin implements IPageCheckoutPlugin {
 		];
 
 		if ( $currentLatest ) {
-			$msg = Message::newFromKey( 'page-versions-next-versions-current', $currentLatest )->text();
+			$msg = Message::newFromKey(
+				'page-versions-next-versions-current', $this->versionFormatter->format( $currentLatest )
+			)->text();
 			$items[] = [
 				'type' => 'label',
 				'widget_label' => $msg,
@@ -79,7 +84,7 @@ class PageCheckoutPlugin implements IPageCheckoutPlugin {
 			$options[] = [
 				'data' => $bumpType,
 				'label' => Message::newFromKey(
-					'pageversions-ui-version-type-label-' . $bumpType, $newVersion
+					'pageversions-ui-version-type-label-' . $bumpType, $this->versionFormatter->format( $newVersion )
 				)->text()
 			];
 		}

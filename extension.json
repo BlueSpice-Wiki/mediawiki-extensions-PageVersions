@@ -15,7 +15,7 @@
 			"HistoryPagePlugins": {
 				"page-versions": {
 					"class": "MediaWiki\\Extension\\PageVersions\\Integration\\PageVersionHistoryPlugin",
-					"services": [ "PageVersions.Store" ]
+					"services": [ "PageVersions.Store", "PageVersions._Formatter" ]
 				}
 			}
 		},
@@ -23,7 +23,7 @@
 			"MetaItemProviderRegistry": {
 				"page-versions": {
 					"class": "\\MediaWiki\\Extension\\PageVersions\\Integration\\MetaItemProvider\\PageVersionMetadata",
-					"services": [ "PageVersions.Store" ]
+					"services": [ "PageVersions.Store", "PageVersions._Formatter" ]
 				}
 			}
 		},
@@ -43,7 +43,7 @@
 			"Plugins": {
 				"page-version": {
 					"class": "MediaWiki\\Extension\\PageVersions\\Integration\\PageCheckoutPlugin",
-					"services": [ "PageVersions.Store", "RevisionLookup", "PageVersions.Manager", "PageVersions._Logger", "PageVersions._Bumper" ]
+					"services": [ "PageVersions.Store", "RevisionLookup", "PageVersions.Manager", "PageVersions._Logger", "PageVersions._Bumper", "PageVersions._Formatter" ]
 				}
 			}
 		},
@@ -129,8 +129,14 @@
 			]
 		},
 		"ext.pageVersions.workflows.editor": {
-			"scripts": [
-				"ui/workflows/NewPageVersionActivityInspector.js"
+			"packageFiles": [
+				"ui/workflows/NewPageVersionActivityInspector.js",
+				{
+					"name": "ui/workflows/config.json",
+					"config": {
+						"levels": "PageVersionsLevels"
+					}
+				}
 			],
 			"styles": [
 				"ui/workflows/customElements.css"
@@ -178,15 +184,15 @@
 		},
 		"readConfirmation": {
 			"class": "MediaWiki\\Extension\\PageVersions\\Integration\\ReadConfirmation",
-			"services": [ "PageVersions.Store", "LinkRenderer" ]
+			"services": [ "PageVersions.Store", "LinkRenderer", "PageVersions._Formatter" ]
 		},
 		"readConfirmationQuery": {
 			"class": "MediaWiki\\Extension\\PageVersions\\Integration\\ReadConfirmationPageQueryStore",
-			"services": [ "PageVersions.Store", "LinkRenderer" ]
+			"services": [ "PageVersions.Store", "LinkRenderer", "PageVersions._Formatter" ]
 		},
 		"resolveVersionParam": {
 			"class": "MediaWiki\\Extension\\PageVersions\\Hook\\ResolveVersionParam",
-			"services": [ "PageVersions.Store" ]
+			"services": [ "PageVersions.Store", "PageVersions._Formatter" ]
 		},
 		"addContentAction": {
 			"class": "MediaWiki\\Extension\\PageVersions\\Hook\\AddContentAction",
@@ -203,7 +209,7 @@
 		},
 		"addMagicWords": {
 			"class": "MediaWiki\\Extension\\PageVersions\\Hook\\AddMagicWords",
-			"services": [ "PageVersions.Store", "TitleFactory" ]
+			"services": [ "PageVersions.Store", "TitleFactory", "PageVersions._Formatter" ]
 		},
 		"integrateIntoNamespaceManager": {
 			"class": "\\MediaWiki\\Extension\\PageVersions\\Integration\\IntegrateIntoNamespaceManager",
@@ -211,7 +217,7 @@
 		},
 		"integrateIntoGalaxyLogStore": {
 			"class": "\\MediaWiki\\Extension\\PageVersions\\Integration\\Galaxy\\IntegrateIntoGalaxyLogStore",
-			"services": [ "PageVersions.Store", "LinkRenderer" ]
+			"services": [ "PageVersions.Store", "LinkRenderer", "PageVersions._Formatter" ]
 		}
 	},
 	"ServiceWiringFiles": [
@@ -244,12 +250,15 @@
 		{
 			"path": "/page_versions/next/{pageId}",
 			"class": "MediaWiki\\Extension\\PageVersions\\Rest\\NextVersionHandler",
-			"services": [ "PageVersions.Store", "PageVersions._Bumper" ]
+			"services": [ "PageVersions.Store", "PageVersions._Bumper", "PageVersions._Formatter" ]
 		}
 	],
 	"LogTypes": [ "ext-page-versions" ],
 	"LogActionsHandlers": {
-		"ext-page-versions/*": "LogFormatter"
+		"ext-page-versions/*": {
+			"class": "MediaWiki\\Extension\\PageVersions\\Util\\PageVersionLogFormatter",
+			"services": [ "PageVersions._Formatter" ]
+		}
 	},
 	"manifest_version": 2,
 	"load_composer_autoloader": true
