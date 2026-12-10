@@ -236,12 +236,6 @@
 			"services": [ "PageVersions.Manager", "RevisionLookup" ]
 		},
 		{
-			"method": "POST",
-			"path": "/page_versions/delete",
-			"class": "MediaWiki\\Extension\\PageVersions\\Rest\\DeleteVersionHandler",
-			"services": [ "PageVersions.Manager", "RevisionLookup" ]
-		},
-		{
 			"path": "/page_versions/next/{pageId}",
 			"class": "MediaWiki\\Extension\\PageVersions\\Rest\\NextVersionHandler",
 			"services": [ "PageVersions.Store", "PageVersions._Bumper" ]

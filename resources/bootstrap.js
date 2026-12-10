@@ -14,9 +14,6 @@ window.ext.pageVersions.api = {
 		type: type,
 		comment: comment
 	}, 'POST' ),
-	deleteVersion: async ( revisionId ) => await ext.pageVersions.api._ajax( 'delete', { // eslint-disable-line no-underscore-dangle
-		revision: revisionId
-	}, 'POST' ),
 	getNextVersions: async ( pageId ) => await ext.pageVersions.api._ajax( 'next/' + pageId, {}, 'GET' ), // eslint-disable-line no-underscore-dangle
 	_ajax: async ( path, params, method ) => {
 		const base = mw.util.wikiScript( 'rest' ) + '/page_versions/';

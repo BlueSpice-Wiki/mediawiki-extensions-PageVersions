@@ -62,7 +62,6 @@ If the target page does not exist or has no version yet, the result is an empty 
 The extension registers the following REST routes:
 
 - `POST /page_versions/create`
-- `POST /page_versions/delete`
 - `GET /page_versions/next/{pageId}`
 
 The `next` endpoint returns the current version and the next available semantic bumps based on the configured levels.
