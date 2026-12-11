@@ -30,6 +30,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.25rem;
+	line-height: 2rem;
 }
 
 .page-versions-version-tool .page-versions-version-label::after {

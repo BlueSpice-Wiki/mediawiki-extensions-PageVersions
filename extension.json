@@ -85,7 +85,9 @@
 		"ext.pageVersions.bootstrap": {
 			"scripts": [
 				"bootstrap.js"
-			],
+			]
+		},
+		"ext.pageVersions.styles": {
 			"styles": [
 				"pageVersions.css"
 			]

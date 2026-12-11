@@ -40,6 +40,7 @@ class AddContentAction implements SkinTemplateNavigation__UniversalHook {
 			return;
 		}
 		$sktemplate->getOutput()->addModules( [ 'ext.pageVersions.bootstrap' ] );
+		$sktemplate->getOutput()->addModuleStyles( [ 'ext.pageVersions.styles' ] );
 		if ( !$this->store->revisionAvailable( $revId, $sktemplate->getTitle()->getArticleID() ) ) {
 			return;
 		}

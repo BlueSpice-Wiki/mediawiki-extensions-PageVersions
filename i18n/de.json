@@ -11,6 +11,7 @@
 	"pageversions-ca-create-label": "Seitenversion erstellen",
 	"page-versions-next-versions-load-failed": "Fehler beim Laden von Versionsinformationen. Bitte {{#FORMAL:versuche|versuchen Sie}} es später erneut.",
 	"page-versions-next-versions-current": "Vorherige Seitenversion: $1",
+	"page-versions-next-versions-type-label": "Nächste Version",
 	"pageversions-ui-version-type-label-major": "Hauptversion ($1)",
 	"pageversions-ui-version-type-label-minor": "Nebenversion ($1)",
 	"pageversions-ui-version-type-label-patch": "Patch-Version ($1)",
@@ -34,5 +35,9 @@
 	"pageversions-workflow-inspector-field-pagename": "Seite für die eine Version erstellt werden soll",
 	"pageversions-versionhistory-grid-header-version-comment": "Versionskommentar",
 	"page-versions-ns-setting-label": "Seitenversionen",
-	"page-versions-ns-setting-desc": "Seitenversionen erstellen"
+	"page-versions-ns-setting-desc": "Seitenversionen erstellen",
+	"log-name-ext-page-versions": "Seitenversions-Logbuch",
+	"log-description-ext-page-versions": "Logbuch der Seitenversionen",
+	"logentry-ext-page-versions-add-version": "$1 {{GENDER:$2|erstellte}} die neue Version \"$5\" auf der Seite $3 ($4)",
+	"logentry-ext-page-versions-remove-version": "$1 {{GENDER:$2|entfernte}} die Version \"$5\" auf der Seite $3 ($4)"
 }
