@@ -207,7 +207,7 @@
 		},
 		"triggerAutomations": {
 			"class": "MediaWiki\\Extension\\PageVersions\\Integration\\WikiAutomations\\TriggerAutomations",
-			"services": [ "WikiAutomations.Runner" ]
+			"optional_services": [ "WikiAutomations.Runner" ]
 		},
 		"addMagicWords": {
 			"class": "MediaWiki\\Extension\\PageVersions\\Hook\\AddMagicWords",

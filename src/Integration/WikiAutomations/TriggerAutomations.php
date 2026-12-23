@@ -9,10 +9,10 @@ use MediaWiki\Extension\WikiAutomations\AutomationRunner;
 class TriggerAutomations implements PageVersionCreatedHook {
 
 	/**
-	 * @param AutomationRunner $automationRunner
+	 * @param AutomationRunner|null $automationRunner Null if WikiAutomations is not installed
 	 */
 	public function __construct(
-		private AutomationRunner $automationRunner
+		private ?AutomationRunner $automationRunner = null
 	) {
 	}
 
@@ -20,6 +20,9 @@ class TriggerAutomations implements PageVersionCreatedHook {
 	 * @inheritDoc
 	 */
 	public function onPageVersionCreated( PageVersion $version, string $versionType ): void {
+		if ( !$this->automationRunner ) {
+			return;
+		}
 		$this->automationRunner->scheduleTrigger( 'page_version_created', [
 			$version->getRevision()->getPage()
 		], null, [
